@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # ── Banco de dados PostgreSQL (Usuários) ─────────────────────────────────────
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_DB: music_platform_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_music_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d music_platform_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - music_network
+
+  # ── Banco de dados MongoDB (Músicas, Artistas, Álbuns) ───────────────────────
+  mongo_db:
+    image: mongo:6.0
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_music_data:/data/db
+    networks:
+      - music_network
+
+  # ── API Backend (Node.js / Express) ─────────────────────────────────────────
+  api:
+    build:
+      context: ../music-platform-fullstack
+    container_name: music_platform_api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - JWT_SECRET=your_super_secret_jwt_key_change_in_production_min32chars
+      - JWT_EXPIRES_IN=7d
+      - POSTGRES_HOST=postgres_db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=music_platform_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres_password
+      - MONGO_URI=mongodb://mongo_db:27017/music_platform_db
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      mongo_db:
+        condition: service_started
+    networks:
+      - music_network
+    restart: always
+
+  # ── Frontend (React + Vite → Nginx) ─────────────────────────────────────────
+  # Nota: VITE_API_URL usa localhost:3000 porque o browser faz as requisições
+  # diretamente do cliente, não dentro da rede Docker.
+  frontend:
+    build:
+      context: .
+      args:
+        - VITE_API_URL=http://localhost:3000
+    container_name: music_platform_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    networks:
+      - music_network
+    restart: always
+
+networks:
+  music_network:
+    driver: bridge
+
+volumes:
+  postgres_music_data:
+  mongo_music_data:

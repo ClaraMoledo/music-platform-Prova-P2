@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #121212;
+    color: #FFFFFF;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #121212;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #535353;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b3b3b3;
+  }
+}
+
+@layer components {
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-spotify-light-gray font-medium text-sm
+    transition-all duration-200 hover:text-white hover:bg-white/10 cursor-pointer;
+  }
+
+  .sidebar-link.active {
+    @apply text-white bg-white/20;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply bg-spotify-green hover:bg-spotify-green-light text-black font-bold py-3 px-8 rounded-full
+    transition-all duration-200 hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply border border-white/30 hover:border-white text-white font-bold py-3 px-8 rounded-full
+    transition-all duration-200 hover:scale-105 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-spotify-light-gray hover:text-white transition-colors duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-4 rounded-lg
+    transition-all duration-200 hover:scale-105 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full bg-spotify-darker border border-white/10 text-white placeholder-spotify-light-gray
+    rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-spotify-green focus:border-transparent
+    transition-all duration-200;
+  }
+
+  .table-row {
+    @apply border-b border-white/5 hover:bg-white/5 transition-colors duration-150;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-admin {
+    @apply badge bg-yellow-500/20 text-yellow-400;
+  }
+
+  .badge-premium {
+    @apply badge bg-spotify-green/20 text-spotify-green;
+  }
+
+  .badge-user {
+    @apply badge bg-white/10 text-spotify-light-gray;
+  }
+
+  .glass-card {
+    @apply bg-spotify-dark/80 backdrop-blur-sm border border-white/5 rounded-xl;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #1DB954, #1ed760);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-spotify {
+    background: linear-gradient(135deg, #1DB954 0%, #0d7a38 100%);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px rgba(29, 185, 84, 0.3);
+  }
+}
