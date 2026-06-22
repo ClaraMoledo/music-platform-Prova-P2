@@ -31,11 +31,11 @@ Desenvolver uma aplicação frontend em React com Tailwind CSS que consuma a API
 ## 🚀 Como Executar
 
 ### ⚠️ Pré-requisito
-**O backend (`music-platform-fullstack`) deve estar na pasta pai:**
+**O backend (`music-platform-api`) deve estar na pasta pai:**
 ```
 P2/prova/
 ├── music-platform-frontend/  ← Você está aqui
-└── music-platform-fullstack/ ← Backend deve estar aqui
+└── music-platform-api/       ← Backend deve estar aqui
 ```
 
 ### 📋 Opção 1: Com Docker Compose (Recomendado)

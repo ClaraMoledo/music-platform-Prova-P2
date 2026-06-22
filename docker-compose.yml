@@ -35,7 +35,7 @@ services:
   # ── API Backend (Node.js / Express) ─────────────────────────────────────────
   api:
     build:
-      context: ../music-platform-fullstack
+      context: ../music-platform-api
     container_name: music_platform_api
     ports:
       - "3000:3000"
@@ -49,6 +49,7 @@ services:
       - POSTGRES_DB=music_platform_db
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres_password
+      - DATABASE_URL=postgres://postgres:postgres_password@postgres_db:5432/music_platform_db
       - MONGO_URI=mongodb://mongo_db:27017/music_platform_db
     depends_on:
       postgres_db:
